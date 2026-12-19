@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rz2724889393-cmyk.github.io/-/sitemap.xml
