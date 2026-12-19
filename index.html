@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="description" content="贪吃蛇跑酷 - 双模式网页小游戏，无限模式与10关关卡挑战">
-<title>贪吃蛇 · 跑酷</title>
+<title>贪吃蛇跑酷 - 免费在线小游戏 | 无限模式与10关关卡挑战</title>
+<meta name="description" content="贪吃蛇跑酷是一款免费在线网页小游戏，无需下载，打开即玩。支持无限模式与10关关卡挑战，含护盾、磁铁、缓速、狂暴四种道具，三色食物计分、随速度加快的节奏音乐与本地排行榜。">
+<meta name="keywords" content="贪吃蛇,贪吃蛇跑酷,在线小游戏,网页游戏,免费游戏,Snake Runner,snake game,休闲游戏,手机小游戏">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070b18">
+<link rel="canonical" href="https://rz2724889393-cmyk.github.io/-/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="贪吃蛇跑酷 - 免费在线小游戏">
+<meta property="og:description" content="打开即玩的贪吃蛇跑酷小游戏，无限模式与10关关卡挑战，含四种道具与节奏音乐。">
+<meta property="og:url" content="https://rz2724889393-cmyk.github.io/-/">
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -37,6 +45,7 @@
   <button class="pausebtn musicbtn" id="musicBtn" title="音乐开关">♫</button>
   <button class="pausebtn" id="pauseBtn" title="暂停">II</button>
 
+  <!-- 主菜单 -->
   <div class="overlay" id="startScreen">
     <div class="tag">SNAKE RUNNER</div>
     <h1>贪吃蛇<br>跑酷</h1>
@@ -63,6 +72,7 @@
     </div>
   </div>
 
+  <!-- 选关 -->
   <div class="overlay hidden" id="selectScreen">
     <div class="tag">LEVEL SELECT</div>
     <h1 style="font-size:36px">选择关卡</h1>
@@ -74,6 +84,7 @@
     </div>
   </div>
 
+  <!-- 结束 -->
   <div class="overlay hidden" id="overScreen">
     <div class="tag" id="overTag">GAME OVER</div>
     <div class="newbest" id="newBest"></div>
@@ -94,6 +105,7 @@
     <div class="tips">按 <b>回车</b> 也可以快速重开</div>
   </div>
 
+  <!-- 通关 -->
   <div class="overlay hidden" id="clearScreen">
     <div class="tag" style="color:var(--lime);border-color:rgba(141,255,90,.4)">LEVEL CLEAR</div>
     <h1 style="font-size:34px" id="clearTitle">第 1 关通过</h1>
