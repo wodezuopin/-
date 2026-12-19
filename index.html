@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="贪吃蛇跑酷 - 双模式网页小游戏，无限模式与10关关卡挑战">
+<title>贪吃蛇 · 跑酷</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="1440"></canvas>
+
+  <div class="hud">
+    <div>
+      <div class="levelbar" id="levelBar">LEVEL <b id="level">1</b> <span id="levelGoal"></span><div class="bar"><i id="levelFill"></i></div></div>
+      <div class="label">SCORE</div>
+      <div class="value" id="score">0</div>
+      <div id="combo"></div>
+    </div>
+    <div class="right">
+      <div class="label">BEST</div>
+      <div class="value" id="best" style="color:var(--gold)">0</div>
+      <div class="label" style="margin-top:6px">LENGTH <span id="len" style="color:var(--lime)">8</span></div>
+      <div id="timeWrap"><div class="label" style="margin-top:4px"><span id="timeLabel">TIME</span> <span id="hudTime" style="color:var(--cyan)">0:00</span></div></div>
+    </div>
+  </div>
+
+  <div id="effects">
+    <div class="eff" id="effShield" style="color:#48e5ff">护盾</div>
+    <div class="eff" id="effMagnet" style="color:#ff5b8a">磁铁</div>
+    <div class="eff" id="effSlow" style="color:#a78bfa">缓速</div>
+    <div class="eff" id="effSurge" style="color:#ff4d4d">狂暴</div>
+  </div>
+
+  <button class="pausebtn musicbtn" id="musicBtn" title="音乐开关">♫</button>
+  <button class="pausebtn" id="pauseBtn" title="暂停">II</button>
+
+  <div class="overlay" id="startScreen">
+    <div class="tag">SNAKE RUNNER</div>
+    <h1>贪吃蛇<br>跑酷</h1>
+    <div class="sub">自动向前奔跑，左右闪避障碍<br>选择模式，开始挑战</div>
+    <div class="modes">
+      <button class="btn" id="endlessBtn">无限模式</button>
+      <button class="btn btn-alt" id="levelBtn">关卡模式</button>
+    </div>
+    <div class="mode-desc">
+      无限：速度随分数平稳递增，没有尽头，比拼分数与坚持时间<br>
+      关卡：10 关可选，达标即通关并解锁下一关（目标分约 1.5 分钟可达）
+    </div>
+    <div class="lb">
+      <div class="lb-title">本地排行榜 · TOP 5</div>
+      <div id="lbStart" class="lb-list"></div>
+    </div>
+    <div class="tips">
+      <b>← →</b> / <b>A D</b> 左右移动 &nbsp;·&nbsp; 手机可<b>触摸拖动</b><br>
+      <span style="color:#8dff5a">绿 10</span> · <span style="color:#48e5ff">蓝 20</span> · <span style="color:#ffd166">金 30</span> 分 · 速度越快得分越高<br>
+      道具：<span style="color:#48e5ff">护盾</span> <span style="color:#ff5b8a">磁铁</span> <span style="color:#a78bfa">缓速</span> <span style="color:#ff4d4d">狂暴</span><br>
+      护盾最多叠 3 层（数量显示在左下角、蛇身上有标记）· 磁铁 4 秒强力吸附食物<br>
+      狂暴：5秒无敌冲刺、撞碎障碍并吸附周围分点 &nbsp;·&nbsp; <b>空格</b> 暂停<br>
+      节奏音乐会随速度逐渐加快 &nbsp;·&nbsp; <b>♫</b> 或 <b>M</b> 键开关音乐
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="selectScreen">
+    <div class="tag">LEVEL SELECT</div>
+    <h1 style="font-size:36px">选择关卡</h1>
+    <div class="sub">达到目标分数即通关 · 目标分按约 1.5 分钟可达标定</div>
+    <div class="level-grid" id="levelGrid"></div>
+    <div class="select-note" id="selectNote"></div>
+    <div class="btnrow">
+      <button class="btn btn-alt btn-sm" id="selectBackBtn">返回主菜单</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="overScreen">
+    <div class="tag" id="overTag">GAME OVER</div>
+    <div class="newbest" id="newBest"></div>
+    <div class="bigscore" id="finalScore">0</div>
+    <div class="statrow">
+      <div class="stat"><div class="k">最高分</div><div class="v" id="finalBest">0</div></div>
+      <div class="stat"><div class="k">关卡</div><div class="v" id="finalLevel">1</div></div>
+      <div class="stat"><div class="k" id="finalTimeLabel">坚持时间</div><div class="v" id="finalTime">0:00</div></div>
+    </div>
+    <div class="lb" style="margin-top:0;margin-bottom:16px">
+      <div class="lb-title">本地排行榜 · TOP 5</div>
+      <div id="lbOver" class="lb-list"></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="againBtn">再来一局</button>
+      <button class="btn btn-alt btn-sm" id="menuBtn">选择模式</button>
+    </div>
+    <div class="tips">按 <b>回车</b> 也可以快速重开</div>
+  </div>
+
+  <div class="overlay hidden" id="clearScreen">
+    <div class="tag" style="color:var(--lime);border-color:rgba(141,255,90,.4)">LEVEL CLEAR</div>
+    <h1 style="font-size:34px" id="clearTitle">第 1 关通过</h1>
+    <div class="bigscore" id="clearScore">0</div>
+    <div class="statrow">
+      <div class="stat"><div class="k">用时</div><div class="v" id="clearTime">0:00</div></div>
+      <div class="stat"><div class="k">目标分数</div><div class="v" id="clearTarget">0</div></div>
+    </div>
+    <div class="newbest" id="clearBest"></div>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn" id="nextBtn">下一关</button>
+      <button class="btn btn-alt btn-sm" id="clearSelectBtn">选择关卡</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="pauseScreen">
+    <div class="tag">PAUSED</div>
+    <h1 style="font-size:36px">暂停中</h1>
+    <div class="btnrow" style="margin-top:16px">
+      <button class="btn" id="resumeBtn">继续奔跑</button>
+      <button class="btn btn-alt btn-sm" id="pauseSelectBtn">选择关卡</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
